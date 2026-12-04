@@ -5,5 +5,15 @@
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "lakshyfoundation.org",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.lakshyfoundation.org",
+      "custom_domain": true
+    }
+  ]
 }
