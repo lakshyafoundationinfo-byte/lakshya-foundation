@@ -49,7 +49,7 @@ export const siteSettings = {
   logoPath: "/assets/logo/lakshya-logo.png",
   fallbackLogoPath: "/assets/logo/logo-placeholder.svg",
   phone: "9998100952",
-  email: "info@lakshyfoundation.org",
+  email: "lakshyafoundationinfo@gmail.com",
   address: "Head Office Address, Porbandar / Junagadh, Gujarat",
   officeHours: "Mon - Sat, 9:30 AM - 6:00 PM",
 };
