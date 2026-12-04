@@ -1,69 +1,223 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import HeroSlider from "@/components/HeroSlider";
+import ThreeHeroScene from "@/components/ThreeHeroScene";
+import { useApp } from "@/context/AppContext";
+import { skillSectors } from "@/data/siteData";
+
+export default function HomePage() {
+  const { t } = useApp();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      {/* Auto-Swiping Hero Image Slider */}
+      <HeroSlider />
+
+      {/* 3D Interactive Hero Highlight Section */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white py-16 dark:from-navy-800/60 dark:to-navy-900">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+          <div>
+            <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
+              {t.hero.badge}
+            </span>
+            <h1 className="mt-4 font-heading text-3xl font-extrabold leading-tight text-navy-800 dark:text-white sm:text-4xl">
+              {t.hero.headline}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              {t.hero.subtext}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/courses"
+                className="rounded-md bg-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-orange-600"
+              >
+                {t.hero.exploreCourses}
+              </Link>
+              <Link
+                href="/contact"
+                className="rounded-md border-2 border-navy-800 px-6 py-3 text-sm font-semibold text-navy-800 transition hover:bg-navy-800 hover:text-white dark:border-slate-400 dark:text-slate-100 dark:hover:bg-slate-100 dark:hover:text-navy-900"
+              >
+                {t.hero.contactUs}
+              </Link>
+            </div>
+          </div>
+
+          {/* 3D Three.js Skill Network + Key Highlights */}
+          <div className="rounded-2xl border border-slate-200 bg-white/90 p-6 shadow-xl backdrop-blur-sm dark:border-slate-700 dark:bg-navy-800/90">
+            <div className="mb-2 flex items-center justify-between">
+              <h3 className="font-heading text-lg font-bold text-navy-800 dark:text-white">
+                {t.hero.keyHighlights}
+              </h3>
+              <span className="rounded-full bg-navy-800/10 px-2.5 py-0.5 text-[11px] font-medium text-navy-700 dark:bg-white/10 dark:text-slate-300">
+                3D Interactive
+              </span>
+            </div>
+
+            <ThreeHeroScene />
+
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="rounded-xl bg-slate-50 p-3.5 text-center dark:bg-navy-900/70">
+                <span className="block font-heading text-xl font-extrabold text-orange-500">
+                  10+
+                </span>
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                  {t.hero.skillSectors}
+                </span>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-3.5 text-center dark:bg-navy-900/70">
+                <span className="block font-heading text-xl font-extrabold text-orange-500">
+                  100%
+                </span>
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                  {t.hero.practicalFocus}
+                </span>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-3.5 text-center dark:bg-navy-900/70">
+                <span className="block font-heading text-xl font-extrabold text-navy-800 dark:text-white">
+                  Expert
+                </span>
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                  {t.hero.facultyMentors}
+                </span>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-3.5 text-center dark:bg-navy-900/70">
+                <span className="block font-heading text-xl font-extrabold text-navy-800 dark:text-white">
+                  Career
+                </span>
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                  {t.hero.placementSupport}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Explore Skill Sectors */}
+      <section className="py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
+              Skill Sectors
+            </span>
+            <h2 className="mt-3 font-heading text-3xl font-bold text-navy-800 dark:text-white">
+              Explore Training Sectors
+            </h2>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">
+              Choose from industry-recognized skill sectors designed to build job-ready capabilities.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {skillSectors.slice(0, 6).map((sec) => (
+              <article
+                key={sec.slug}
+                className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-navy-800"
+              >
+                <div className="h-48 w-full overflow-hidden">
+                  <img
+                    src={sec.image}
+                    alt={sec.name}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="w-fit rounded-full bg-orange-100 px-3 py-0.5 text-xs font-semibold text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
+                    Sector
+                  </span>
+                  <h3 className="mt-3 font-heading text-lg font-bold text-navy-800 dark:text-white">
+                    {sec.name}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm text-slate-600 dark:text-slate-300">
+                    {sec.short}
+                  </p>
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                    <span className="max-w-[55%] truncate">{sec.eligibility}</span>
+                    <Link
+                      href={`/sector?slug=${sec.slug}`}
+                      className="rounded-md border border-navy-800 px-3 py-1.5 text-xs font-semibold text-navy-800 transition hover:bg-navy-800 hover:text-white dark:border-slate-400 dark:text-slate-200 dark:hover:bg-white dark:hover:text-navy-900"
+                    >
+                      View Details
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              href="/sector"
+              className="inline-block rounded-md bg-navy-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-navy-700 dark:bg-orange-500 dark:hover:bg-orange-600"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              View All Sectors
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us / About Preview */}
+      <section className="bg-slate-50 py-16 dark:bg-navy-800/50">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
+              About Lakshya Foundation
+            </span>
+            <h2 className="mt-3 font-heading text-3xl font-bold text-navy-800 dark:text-white">
+              Committed to Quality Training
+            </h2>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">
+              Delivering practical skill development, career guidance, and accessible training programs for youth empowerment.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-navy-800">
+              <h3 className="font-heading text-lg font-bold text-navy-800 dark:text-white">
+                Practical Curriculum
+              </h3>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                Hands-on training methodology tailored to current industry requirements and job roles.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-navy-800">
+              <h3 className="font-heading text-lg font-bold text-navy-800 dark:text-white">
+                Experienced Faculty
+              </h3>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                Dedicated trainers and mentors supporting students throughout their learning journey.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-navy-800">
+              <h3 className="font-heading text-lg font-bold text-navy-800 dark:text-white">
+                Accessible Centers
+              </h3>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                Well-equipped training centers across multiple districts and talukas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 py-14 text-center text-white">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
+            Explore Our Skill Development Programs
+          </h2>
+          <p className="mt-3 text-slate-200">
+            Visit our training centers in Porbandar, Junagadh, and across our network to learn more about our courses.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contact"
+            className="mt-6 inline-block rounded-md bg-orange-500 px-7 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-orange-600"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Contact Us
+          </Link>
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
