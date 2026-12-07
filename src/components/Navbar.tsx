@@ -17,13 +17,12 @@ export default function Navbar() {
     { href: "/about", label: t.nav.about },
     { href: "/services", label: t.nav.services },
     { href: "/courses", label: t.nav.courses },
-    { href: "/centers", label: t.nav.centers },
     { href: "/contact", label: t.nav.contact },
   ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md transition-colors dark:border-slate-800 dark:bg-navy-900/95">
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="flex h-18 w-full items-center justify-between px-4 sm:px-8">
         <Link
           href="/"
           className="flex items-center gap-3"
@@ -32,14 +31,11 @@ export default function Navbar() {
           <img
             src={siteSettings.logoPath}
             alt={`${siteSettings.siteName} Logo`}
-            className="h-11 w-auto object-contain"
+            className="h-14 w-auto object-contain"
             onError={(e) => {
               e.currentTarget.src = siteSettings.fallbackLogoPath;
             }}
           />
-          <span className="hidden font-heading text-lg font-bold tracking-tight text-navy-800 dark:text-white sm:inline-block">
-            {siteSettings.siteName}
-          </span>
         </Link>
 
         {/* Mobile Menu Button */}

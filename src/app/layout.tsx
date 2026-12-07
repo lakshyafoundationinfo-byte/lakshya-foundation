@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   title: "Lakshya Foundation | Skill Development & Education",
   description:
     "Lakshya Foundation - Empowering youth through skill development, vocational training, and educational initiatives.",
+  icons: {
+    icon: "/assets/logo/LAKSHYA LOGO copy.png",
+    apple: "/assets/logo/LAKSHYA LOGO copy.png",
+  },
 };
 
 export default function RootLayout({

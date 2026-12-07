@@ -3,6 +3,7 @@
 import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import ThreeHeroScene from "@/components/ThreeHeroScene";
+import ScrollReveal from "@/components/ScrollReveal";
 import { useApp } from "@/context/AppContext";
 import { skillSectors } from "@/data/siteData";
 
@@ -15,7 +16,7 @@ export default function HomePage() {
       <HeroSlider />
 
       {/* 3D Interactive Hero Highlight Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-white py-16 dark:from-navy-800/60 dark:to-navy-900">
+      <section className="relative overflow-hidden py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
           <div>
             <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
@@ -49,9 +50,6 @@ export default function HomePage() {
               <h3 className="font-heading text-lg font-bold text-navy-800 dark:text-white">
                 {t.hero.keyHighlights}
               </h3>
-              <span className="rounded-full bg-navy-800/10 px-2.5 py-0.5 text-[11px] font-medium text-navy-700 dark:bg-white/10 dark:text-slate-300">
-                3D Interactive
-              </span>
             </div>
 
             <ThreeHeroScene />
@@ -82,11 +80,11 @@ export default function HomePage() {
                 </span>
               </div>
               <div className="rounded-xl bg-slate-50 p-3.5 text-center dark:bg-navy-900/70">
-                <span className="block font-heading text-xl font-extrabold text-navy-800 dark:text-white">
-                  Career
+                <span className="block font-heading text-xl font-extrabold text-orange-500">
+                  21,000+
                 </span>
                 <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                  {t.hero.placementSupport}
+                  Students Placed
                 </span>
               </div>
             </div>
@@ -95,8 +93,9 @@ export default function HomePage() {
       </section>
 
       {/* Explore Skill Sectors */}
-      <section className="py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <ScrollReveal>
+        <section className="py-16">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
               Skill Sectors
@@ -109,8 +108,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {skillSectors.slice(0, 6).map((sec) => (
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {skillSectors.slice(0, 8).map((sec) => (
               <article
                 key={sec.slug}
                 className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-navy-800"
@@ -156,10 +155,12 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Why Choose Us / About Preview */}
-      <section className="bg-slate-50 py-16 dark:bg-navy-800/50">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <ScrollReveal delay={100}>
+        <section className="bg-slate-50 py-16 dark:bg-navy-800/50">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
               About Lakshya Foundation
@@ -200,9 +201,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* CTA Banner */}
-      <section className="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 py-14 text-center text-white">
+      <ScrollReveal delay={150}>
+        <section className="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 py-14 text-center text-white">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
             Explore Our Skill Development Programs
@@ -218,6 +221,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+      </ScrollReveal>
     </>
   );
 }

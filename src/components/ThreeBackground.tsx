@@ -1,91 +1,152 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import * as THREE from "three";
 import { useApp } from "@/context/AppContext";
 
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  color: string;
+  alpha: number;
+}
+
 export default function ThreeBackground() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useApp();
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(
-      60,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000
-    );
-    camera.position.z = 35;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
+    const isDark = theme === "dark";
+    const palette = isDark
+      ? ["#F97316", "#60A5FA", "#38BDF8", "#FB923C"]
+      : ["#F97316", "#1D457D", "#3B82F6", "#EA580C"];
 
-    const count = 140;
-    const positions = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
-
-    const orange = new THREE.Color("#F97316");
-    const navyOrBlue = new THREE.Color(theme === "dark" ? "#60A5FA" : "#1D457D");
+    const count = Math.min(110, Math.floor((width * height) / 14000));
+    const particles: Particle[] = [];
 
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 80;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 50;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
-
-      const c = i % 3 === 0 ? orange : navyOrBlue;
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65,
+        radius: Math.random() * 2.5 + 1.8,
+        color: palette[i % palette.length],
+        alpha: Math.random() * 0.35 + 0.35,
+      });
     }
 
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
-    const material = new THREE.PointsMaterial({
-      size: 0.45,
-      vertexColors: true,
-      transparent: true,
-      opacity: theme === "dark" ? 0.55 : 0.4,
-    });
-
-    const points = new THREE.Points(geometry, material);
-    scene.add(points);
-
-    let mouseX = 0;
-    let mouseY = 0;
+    const mouse = { x: -9999, y: -9999, active: false };
 
     const handleMouseMove = (e: MouseEvent) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    };
+
+    const handleMouseLeave = () => {
+      mouse.active = false;
+    };
+
+    const handleClick = (e: MouseEvent) => {
+      const cx = e.clientX;
+      const cy = e.clientY;
+      for (const p of particles) {
+        const dx = p.x - cx;
+        const dy = p.y - cy;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 160 && dist > 0) {
+          const force = ((160 - dist) / 160) * 7;
+          p.vx += (dx / dist) * force;
+          p.vy += (dy / dist) * force;
+        }
+      }
     };
 
     const handleResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     };
 
     window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("click", handleClick);
     window.addEventListener("resize", handleResize);
 
     let animId = 0;
-    const clock = new THREE.Clock();
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime();
+      ctx.clearRect(0, 0, width, height);
 
-      points.rotation.y = elapsed * 0.03 + mouseX * 0.08;
-      points.rotation.x = elapsed * 0.015 - mouseY * 0.05;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
 
-      renderer.render(scene, camera);
+        if (mouse.active) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 180 && dist > 10) {
+            // Gentle Antigravity-style cursor attraction
+            p.vx += (dx / dist) * 0.045;
+            p.vy += (dy / dist) * 0.045;
+          }
+        }
+
+        // Keep steady automatic ambient movement across the whole screen
+        p.vx *= 0.992;
+        p.vy *= 0.992;
+        const speed = Math.hypot(p.vx, p.vy);
+        if (speed < 0.35) {
+          const angle = Math.atan2(p.vy, p.vx) || Math.random() * Math.PI * 2;
+          p.vx += Math.cos(angle) * 0.04;
+          p.vy += Math.sin(angle) * 0.04;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // Wrap around edges so the whole screen is always filled
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+        if (p.y < -10) p.y = height + 10;
+        if (p.y > height + 10) p.y = -10;
+
+        // Draw round bubble
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+
+        // Connect nearby particles to cursor
+        if (mouse.active) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = p.color;
+            ctx.globalAlpha = (1 - dist / 140) * 0.25;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      ctx.globalAlpha = 1;
     };
 
     animate();
@@ -93,21 +154,17 @@ export default function ThreeBackground() {
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("click", handleClick);
       window.removeEventListener("resize", handleResize);
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
-      }
     };
   }, [theme]);
 
   return (
-    <div
-      ref={containerRef}
+    <canvas
+      ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full"
     />
   );
 }

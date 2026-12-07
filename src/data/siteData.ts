@@ -16,6 +16,7 @@ export interface Course {
   eligibility: string;
   description: string;
   image?: string;
+  trainingType: "residential" | "non-residential";
 }
 
 export interface TrainingCenter {
@@ -46,11 +47,11 @@ export interface Announcement {
 
 export const siteSettings = {
   siteName: "Lakshya Foundation",
-  logoPath: "/assets/logo/lakshya-logo.png",
+  logoPath: "/assets/logo/LAKSHYA LOGO copy.png",
   fallbackLogoPath: "/assets/logo/logo-placeholder.svg",
   phone: "9998100952",
   email: "lakshyafoundationinfo@gmail.com",
-  address: "Head Office Address, Porbandar / Junagadh, Gujarat",
+  address: "B 13, 14, 1st Floor, Sardar Patel Mall, Nr. Sardar Hospital, Nikol Gam Road, Nikol, Ahmedabad, Gujarat - 382350",
   officeHours: "Mon - Sat, 9:30 AM - 6:00 PM",
 };
 
@@ -228,61 +229,133 @@ export const courses: Course[] = [
     id: 1,
     title: "Computer Fundamentals & Office Automation",
     category: "IT & Digital Skills",
-    duration: "3 Months",
+    duration: "300 Hours (2.5 Months)",
     eligibility: "10th Pass",
     description:
       "Comprehensive course covering basic computer operations, MS Office, internet usage, and digital productivity tools.",
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
+    trainingType: "non-residential",
   },
   {
     id: 2,
     title: "Tally Prime with GST",
     category: "Accounting & Finance",
-    duration: "3 Months",
+    duration: "480 Hours (4 Months)",
     eligibility: "12th Pass / Commerce",
     description:
       "Practical training covering computerized accounting, GST billing, return filing, and inventory management.",
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
+    trainingType: "residential",
   },
   {
     id: 3,
     title: "Retail Sales & Customer Service",
     category: "Retail & Management",
-    duration: "2 Months",
+    duration: "240 Hours (2 Months)",
     eligibility: "10th Pass",
     description:
       "Career-oriented program focused on retail store operations, customer handling, billing, and communication skills.",
     image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80",
+    trainingType: "non-residential",
   },
   {
     id: 4,
     title: "General Duty Assistant (Healthcare)",
     category: "Healthcare",
-    duration: "4 Months",
+    duration: "600 Hours (5 Months)",
     eligibility: "10th / 12th Pass",
     description:
       "Hands-on patient care, hospital hygiene, vital signs monitoring, and clinical support training.",
     image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
+    trainingType: "residential",
   },
   {
     id: 5,
     title: "Self-Employed Tailor & Garment Making",
     category: "Apparel & Made-Ups",
-    duration: "3 Months",
+    duration: "360 Hours (3 Months)",
     eligibility: "8th / 10th Pass",
     description:
       "Industrial sewing machine operation, pattern cutting, garment finishing, and entrepreneurship skills.",
     image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80",
+    trainingType: "non-residential",
   },
   {
     id: 6,
     title: "Mobile & Electronics Hardware Repair",
     category: "Electronics & Hardware",
-    duration: "3 Months",
+    duration: "540 Hours (4.5 Months)",
     eligibility: "10th / 12th Pass / ITI",
     description:
       "Practical diagnostics, soldering, component-level troubleshooting, and consumer electronics servicing.",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+    trainingType: "residential",
+  },
+  {
+    id: 7,
+    title: "Solar Panel Installation Technician",
+    category: "Green Energy / Solar",
+    duration: "540 Hours (4.5 Months)",
+    eligibility: "10th / ITI Pass",
+    description:
+      "GSDM-aligned residential training on solar PV installation, wiring, inverter setup, and rooftop maintenance.",
+    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80",
+    trainingType: "residential",
+  },
+  {
+    id: 8,
+    title: "CNC Operator - Turning",
+    category: "Capital Goods & Manufacturing",
+    duration: "600 Hours (5 Months)",
+    eligibility: "10th / ITI Pass",
+    description:
+      "Hands-on industrial machining, CNC turning operations, blueprint reading, and quality inspection.",
+    image: "https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80",
+    trainingType: "residential",
+  },
+  {
+    id: 9,
+    title: "Assistant Electrician",
+    category: "Construction & Electrical",
+    duration: "480 Hours (4 Months)",
+    eligibility: "8th / 10th Pass",
+    description:
+      "Residential practical training in domestic & commercial wiring, circuit safety, and electrical fault repair.",
+    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80",
+    trainingType: "residential",
+  },
+  {
+    id: 10,
+    title: "Domestic Data Entry Operator",
+    category: "IT & ITeS",
+    duration: "240 Hours (2 Months)",
+    eligibility: "10th / 12th Pass",
+    description:
+      "Short-term non-residential training in fast typing, spreadsheet management, and back-office data processing.",
+    image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=80",
+    trainingType: "non-residential",
+  },
+  {
+    id: 11,
+    title: "Warehouse Picker & Packer",
+    category: "Logistics & Supply Chain",
+    duration: "240 Hours (2 Months)",
+    eligibility: "8th / 10th Pass",
+    description:
+      "Non-residential skill program covering inventory handling, barcode scanning, safe packaging, and dispatch.",
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+    trainingType: "non-residential",
+  },
+  {
+    id: 12,
+    title: "Food & Beverage Service Steward",
+    category: "Tourism & Hospitality",
+    duration: "300 Hours (2.5 Months)",
+    eligibility: "10th Pass",
+    description:
+      "Short-term hospitality training in guest service, table etiquette, restaurant operations, and hygiene.",
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+    trainingType: "non-residential",
   },
 ];
 

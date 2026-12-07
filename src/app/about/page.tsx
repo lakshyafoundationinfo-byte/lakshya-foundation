@@ -1,4 +1,5 @@
 import PageHeader from "@/components/PageHeader";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata = {
   title: "About Us | Lakshya Foundation",
@@ -29,6 +30,14 @@ export default function AboutPage() {
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
               We collaborate with communities, experienced trainers, and institutions to deliver accessible, hands-on learning across districts and talukas in Gujarat.
             </p>
+            <div className="mt-6 rounded-xl border border-orange-200 bg-orange-50/80 p-4 dark:border-orange-500/30 dark:bg-orange-500/10">
+              <p className="text-sm font-semibold text-navy-800 dark:text-white">
+                21,000+ Students Placed &amp; Growing Rapidly
+              </p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                Till date, Lakshya Foundation has successfully trained and placed over <strong>21,000+ students</strong> across leading industries, and we are continuously expanding our skill development footprint to reach even more youth.
+              </p>
+            </div>
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md dark:border-slate-700 dark:bg-navy-800">
@@ -41,7 +50,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-slate-50 py-16 dark:bg-navy-800/50">
+      <ScrollReveal>
+        <section className="bg-slate-50 py-16 dark:bg-navy-800/50">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-700 dark:bg-navy-800">
             <span className="inline-block rounded-full bg-orange-100 px-3 py-0.5 text-xs font-semibold text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
@@ -67,7 +77,8 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
     </>
   );
 }

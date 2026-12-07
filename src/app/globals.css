@@ -26,3 +26,26 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
+
+@keyframes topBorderPulse {
+  0%, 100% {
+    border-top-color: #f97316;
+  }
+  50% {
+    border-top-color: #1d457d;
+  }
+}
+
+article.rounded-xl,
+.rounded-2xl.border {
+  border-top-width: 5px;
+  animation: topBorderPulse 3.5s ease-in-out infinite;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+article.rounded-xl:hover,
+.rounded-2xl.border:hover {
+  animation: none;
+  border-color: #0f172a;
+  border-top-color: #0f172a;
+}
