@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-navy-900: #071426;
+  --color-navy-800: #0B1F3A;
+  --color-navy-700: #13315C;
+  --color-navy-600: #1D457D;
+  --color-orange-600: #EA580C;
+  --color-orange-500: #F97316;
+  --color-orange-100: #FFEDD5;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@keyframes topBorderPulse {
+  0%, 100% {
+    border-top-color: #f97316;
+  }
+  50% {
+    border-top-color: #1d457d;
+  }
+}
+
+article.rounded-xl,
+.rounded-2xl.border {
+  border-top-width: 5px;
+  animation: topBorderPulse 3.5s ease-in-out infinite;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+article.rounded-xl:hover,
+.rounded-2xl.border:hover {
+  animation: none;
+  border-color: #0f172a;
+  border-top-color: #0f172a;
+}
