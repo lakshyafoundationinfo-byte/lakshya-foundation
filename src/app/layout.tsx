@@ -20,6 +20,9 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lakshyfoundation.org"),
+  alternates: {
+    canonical: "https://lakshyfoundation.org",
+  },
   title: {
     default: "Lakshya Foundation | Skill Development, Women Empowerment & Education",
     template: "%s | Lakshya Foundation",
@@ -63,6 +66,24 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    name: "Lakshya Foundation",
+    alternateName: "Lakshy Foundation",
+    url: "https://lakshyfoundation.org",
+    logo: "https://lakshyfoundation.org/assets/logo/LAKSHYA%20LOGO%20copy.png",
+    email: "lakshyafoundationinfo@gmail.com",
+    telephone: "+91-9998100952",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "B 13, 14, 1st Floor, Sardar Patel Mall, Nr. Sardar Hospital, Nikol Gam Road, Nikol",
+      addressLocality: "Ahmedabad",
+      addressRegion: "Gujarat",
+      postalCode: "382350",
+      addressCountry: "IN",
+    },
+  };
   return (
     <html
       lang="en"
@@ -70,6 +91,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-white text-slate-700 transition-colors dark:bg-navy-900 dark:text-slate-200">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <AppProvider>
           <ThreeBackground />
           <Navbar />
