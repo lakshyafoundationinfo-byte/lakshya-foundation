@@ -50,7 +50,7 @@ export default function Footer() {
           </h4>
           <ul className="mt-4 space-y-2 text-sm text-slate-400">
             <li><strong className="text-slate-200">Address:</strong> {siteSettings.address}</li>
-            <li><strong className="text-slate-200">Phone:</strong> {siteSettings.phone}</li>
+            <li><strong className="text-slate-200">Contact:</strong> +91 {siteSettings.phone}</li>
             <li><strong className="text-slate-200">Email:</strong> {siteSettings.email}</li>
           </ul>
         </div>

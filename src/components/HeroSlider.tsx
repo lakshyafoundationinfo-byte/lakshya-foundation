@@ -23,9 +23,12 @@ export default function HeroSlider() {
         {heroSlides.map((slide, idx) => (
           <div
             key={idx}
-            className="relative flex h-full w-full shrink-0 items-center justify-center bg-cover bg-center"
-            style={{ backgroundImage: `url('${slide.image}')` }}
+            className="relative flex h-full w-full shrink-0 items-center justify-center overflow-hidden"
           >
+            <div
+              className="animate-ken-burns absolute inset-0 bg-cover bg-center"
+              style={{ backgroundImage: `url('${slide.image}')` }}
+            />
             <div className="absolute inset-0 bg-gradient-to-b from-navy-900/75 via-navy-900/65 to-navy-900/85" />
             <div className="relative z-10 mx-auto max-w-3xl px-4 text-center text-white">
               <span className="inline-block rounded-full border border-orange-400/40 bg-orange-500/20 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-orange-200">

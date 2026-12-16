@@ -4,6 +4,7 @@ import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import ThreeHeroScene from "@/components/ThreeHeroScene";
 import ScrollReveal from "@/components/ScrollReveal";
+import AnimatedShowcase from "@/components/AnimatedShowcase";
 import { useApp } from "@/context/AppContext";
 import { skillSectors } from "@/data/siteData";
 
@@ -84,13 +85,17 @@ export default function HomePage() {
                   21,000+
                 </span>
                 <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                  Students Placed
+                  Students Trained
                 </span>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      <ScrollReveal>
+        <AnimatedShowcase />
+      </ScrollReveal>
 
       {/* Explore Skill Sectors */}
       <ScrollReveal>

@@ -31,8 +31,8 @@ export default function ContactPage() {
                 {siteSettings.address}
               </p>
               <p>
-                <strong className="text-navy-800 dark:text-white">Phone:</strong>{" "}
-                {siteSettings.phone}
+                <strong className="text-navy-800 dark:text-white">Contact:</strong>{" "}
+                +91 {siteSettings.phone}
               </p>
               <p>
                 <strong className="text-navy-800 dark:text-white">Email:</strong>{" "}

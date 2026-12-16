@@ -19,11 +19,41 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Lakshya Foundation | Skill Development & Education",
+  metadataBase: new URL("https://lakshyfoundation.org"),
+  title: {
+    default: "Lakshya Foundation | Skill Development, Women Empowerment & Education",
+    template: "%s | Lakshya Foundation",
+  },
   description:
-    "Lakshya Foundation - Empowering youth through skill development, vocational training, and educational initiatives.",
+    "Lakshya Foundation empowers youth and women in Gujarat through GSDM-aligned vocational training, residential & non-residential skill development courses, and placement support (21,000+ students trained).",
+  keywords: [
+    "Lakshya Foundation",
+    "Lakshya Foundation Ahmedabad",
+    "GSDM Skill Development Gujarat",
+    "Women Empowerment NGO Gujarat",
+    "Vocational Training Nikol Ahmedabad",
+    "Skill Development Courses Gujarat",
+  ],
+  openGraph: {
+    type: "website",
+    url: "https://lakshyfoundation.org",
+    title: "Lakshya Foundation | Skill Development & Women Empowerment",
+    description:
+      "21,000+ students trained. Empowering youth and women with industry-aligned vocational training across Gujarat.",
+    siteName: "Lakshya Foundation",
+    images: [{ url: "/assets/logo/LAKSHYA LOGO copy.png" }],
+  },
   icons: {
-    icon: "/assets/logo/LAKSHYA LOGO copy.png",
+    icon: [
+      {
+        url: "/assets/logo/LAKSHYA LOGO copy.png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/assets/logo/LAKSHYA LOGO.jpeg",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
     apple: "/assets/logo/LAKSHYA LOGO copy.png",
   },
 };

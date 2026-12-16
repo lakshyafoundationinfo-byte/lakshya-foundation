@@ -62,14 +62,14 @@ export const heroSlides = [
     subtitle: "Industry-aligned vocational training programs designed for a brighter career.",
     image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=85",
     primaryCta: { label: "Explore Courses", href: "/courses" },
-    secondaryCta: { label: "Training Centers", href: "/centers" },
+    secondaryCta: { label: "About Us", href: "/about" },
   },
   {
     badge: "Skill Development Centers",
     title: "Modern Labs & Practical Training",
     subtitle: "Accessible training centers equipped for hands-on learning across districts and talukas.",
-    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85",
-    primaryCta: { label: "View Centers", href: "/centers" },
+    image: "/assets/showcase/modern-labs.jpg",
+    primaryCta: { label: "Explore Courses", href: "/courses" },
     secondaryCta: { label: "Contact Us", href: "/contact" },
   },
   {
@@ -159,7 +159,7 @@ export const skillSectors: SkillSector[] = [
   {
     slug: "retail",
     name: "Retail",
-    image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80",
+    image: "/assets/showcase/retail-india.jpg",
     short: "Retail Sales, Store Operations, and Customer Service.",
     overview:
       "The Retail sector prepares candidates for modern retail stores, supermarkets, and customer-facing sales roles.",
@@ -255,7 +255,7 @@ export const courses: Course[] = [
     eligibility: "10th Pass",
     description:
       "Career-oriented program focused on retail store operations, customer handling, billing, and communication skills.",
-    image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80",
+    image: "/assets/showcase/retail-india.jpg",
     trainingType: "non-residential",
   },
   {
