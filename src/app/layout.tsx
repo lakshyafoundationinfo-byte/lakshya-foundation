@@ -44,20 +44,12 @@ export const metadata: Metadata = {
     description:
       "21,000+ students trained. Empowering youth and women with industry-aligned vocational training across Gujarat.",
     siteName: "Lakshya Foundation",
-    images: [{ url: "/assets/logo/LAKSHYA LOGO copy.png" }],
+    images: [{ url: "/assets/logo/lakshya-logo.jpg" }],
   },
   icons: {
-    icon: [
-      {
-        url: "/assets/logo/LAKSHYA LOGO copy.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/assets/logo/LAKSHYA LOGO.jpeg",
-        media: "(prefers-color-scheme: dark)",
-      },
-    ],
-    apple: "/assets/logo/LAKSHYA LOGO copy.png",
+    icon: "/assets/logo/lakshya-logo.jpg",
+    shortcut: "/assets/logo/lakshya-logo.jpg",
+    apple: "/assets/logo/lakshya-logo.jpg",
   },
 };
 
@@ -72,7 +64,7 @@ export default function RootLayout({
     name: "Lakshya Foundation",
     alternateName: "Lakshy Foundation",
     url: "https://lakshyfoundation.org",
-    logo: "https://lakshyfoundation.org/assets/logo/LAKSHYA%20LOGO%20copy.png",
+    logo: "https://lakshyfoundation.org/assets/logo/lakshya-logo.jpg",
     email: "lakshyafoundationinfo@gmail.com",
     telephone: "+91-9998100952",
     address: {
