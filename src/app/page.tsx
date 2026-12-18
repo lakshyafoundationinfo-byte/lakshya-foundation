@@ -5,6 +5,7 @@ import HeroSlider from "@/components/HeroSlider";
 import ThreeHeroScene from "@/components/ThreeHeroScene";
 import ScrollReveal from "@/components/ScrollReveal";
 import AnimatedShowcase from "@/components/AnimatedShowcase";
+import PlacementPartners from "@/components/PlacementPartners";
 import { useApp } from "@/context/AppContext";
 import { skillSectors } from "@/data/siteData";
 
@@ -206,6 +207,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <PlacementPartners />
       </ScrollReveal>
 
       {/* CTA Banner */}
