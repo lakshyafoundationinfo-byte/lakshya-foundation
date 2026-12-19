@@ -1,7 +1,6 @@
 import { Award, Building2, Landmark, ShieldCheck } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import ScrollReveal from "@/components/ScrollReveal";
-import PlacementPartners from "@/components/PlacementPartners";
 
 export const metadata = {
   title: "About Us | Lakshya Foundation",
@@ -146,10 +145,6 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
-
-      <ScrollReveal>
-        <PlacementPartners />
       </ScrollReveal>
     </>
   );
