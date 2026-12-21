@@ -59,7 +59,7 @@ export default function HomePage() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-slate-50 p-3.5 text-center dark:bg-navy-900/70">
                 <span className="block font-heading text-xl font-extrabold text-orange-500">
-                  10+
+                  20+
                 </span>
                 <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
                   {t.hero.skillSectors}
