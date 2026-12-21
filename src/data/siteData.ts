@@ -68,7 +68,7 @@ export const heroSlides = [
     badge: "Skill Development Centers",
     title: "Modern Labs & Practical Training",
     subtitle: "Accessible training centers equipped for hands-on learning across districts and talukas.",
-    image: "/assets/showcase/modern-labs.jpg",
+    image: "/assets/courses/bfsi-banking.jpg",
     primaryCta: { label: "Explore Courses", href: "/courses" },
     secondaryCta: { label: "Contact Us", href: "/contact" },
   },
@@ -79,6 +79,14 @@ export const heroSlides = [
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85",
     primaryCta: { label: "Contact Us", href: "/contact" },
     secondaryCta: { label: "All Sectors", href: "/sector" },
+  },
+  {
+    badge: "Rural Women Empowerment",
+    title: "Bridging the Digital Divide in Rural India",
+    subtitle: "Empowering rural women with digital literacy, financial inclusion, and self-reliant livelihoods.",
+    image: "/assets/showcase/rural-women-digital.jpg",
+    primaryCta: { label: "Our Services", href: "/services" },
+    secondaryCta: { label: "About Us", href: "/about" },
   },
 ];
 
@@ -131,7 +139,7 @@ export const skillSectors: SkillSector[] = [
   {
     slug: "beauty-wellness",
     name: "Beauty & Wellness",
-    image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
+    image: "/assets/courses/beauty-wellness.jpg",
     short: "Beauty Therapy, Hair Styling, and Wellness Services.",
     overview:
       "The Beauty & Wellness sector equips learners with practical skills in skincare, hair care, makeup, and salon management.",
@@ -220,6 +228,146 @@ export const skillSectors: SkillSector[] = [
     overview:
       "The Construction sector trains skilled tradespeople in building construction, electrical wiring, and safety standards.",
     roles: ["Assistant Electrician", "Mason General", "Plumber General"],
+    eligibility: "8th / 10th Pass",
+  },
+  {
+    slug: "telecom",
+    name: "Telecom",
+    image: "/assets/courses/telecom-care.jpg",
+    short: "Customer Care, Network Support, and Mobile Repair.",
+    overview:
+      "The Telecom sector equips candidates with CRM voice/non-voice support, handset repair, and telecom network skills.",
+    roles: ["Customer Care Executive", "Handset Repair Engineer", "Field Sales Executive"],
+    eligibility: "10th / 12th Pass",
+  },
+  {
+    slug: "security",
+    name: "Security",
+    image: "/assets/courses/security-guard.jpg",
+    short: "Corporate Security, Access Control, and Safety Protocols.",
+    overview:
+      "The Security sector trains disciplined personnel for corporate, industrial, and residential security management.",
+    roles: ["Unarmed Security Guard", "CCTV Supervisor", "Fire Safety Assistant"],
+    eligibility: "8th / 10th Pass",
+  },
+  {
+    slug: "plumbing",
+    name: "Plumbing",
+    image: "/assets/courses/plumbing-tech.jpg",
+    short: "Pipe Fitting, Sanitary Installation, and Water Systems.",
+    overview:
+      "The Plumbing sector provides hands-on training in residential and commercial plumbing, leak detection, and fixture maintenance.",
+    roles: ["Plumber (General)", "Plumber Maintenance", "Pipe Fitter"],
+    eligibility: "8th / 10th Pass",
+  },
+  {
+    slug: "food-processing",
+    name: "Food Processing",
+    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    short: "FSSAI Hygiene, Food Packaging, and Quality Control.",
+    overview:
+      "The Food Processing sector trains candidates in hygienic food production, preservation, packaging, and quality assurance.",
+    roles: ["Food Processing Technician", "Quality Assurance Assistant", "Packaging Operator"],
+    eligibility: "10th Pass",
+  },
+  {
+    slug: "handicrafts",
+    name: "Handicrafts & Carpet",
+    image: "/assets/courses/handicrafts.jpg",
+    short: "Traditional Crafts, Embroidery, and Artisan Entrepreneurship.",
+    overview:
+      "The Handicrafts sector supports rural artisans with product finishing, design skills, and direct market linkages.",
+    roles: ["Artisan Maker", "Hand Embroiderer", "Craft Entrepreneur"],
+    eligibility: "8th / 10th Pass",
+  },
+  {
+    slug: "media-entertainment",
+    name: "Media & Entertainment",
+    image: "/assets/courses/media-entertainment.jpg",
+    short: "Graphic Design, Video Editing, and Digital Content Creation.",
+    overview:
+      "The Media & Entertainment sector prepares creative youth for roles in digital media, graphic design, and video production.",
+    roles: ["Media & Digital Content Creator", "Graphic Designer", "Video Editor"],
+    eligibility: "12th Pass",
+  },
+  {
+    slug: "sports-fitness",
+    name: "Sports & Fitness",
+    image: "/assets/courses/sports-fitness.jpg",
+    short: "Physical Fitness Coaching, Yoga, and Youth Wellness.",
+    overview:
+      "The Sports & Fitness sector trains certified fitness instructors, yoga trainers, and sports coaches.",
+    roles: ["Fitness & Sports Trainer", "Yoga Instructor", "Wellness Coach"],
+    eligibility: "12th Pass",
+  },
+  {
+    slug: "textile",
+    name: "Textile",
+    image: "/assets/courses/textile-weaving.jpg",
+    short: "Modern Loom Operation, Fabric Quality, and Weaving.",
+    overview:
+      "The Textile sector trains operators in modern weaving looms, fabric inspection, and textile production workflows.",
+    roles: ["Textile & Weaving Operator", "Loom Operator", "Fabric Quality Checker"],
+    eligibility: "8th / 10th Pass",
+  },
+  {
+    slug: "capital-goods",
+    name: "Capital Goods & Manufacturing",
+    image: "https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80",
+    short: "CNC Turning, Industrial Machining, and Quality Inspection.",
+    overview:
+      "The Capital Goods sector prepares skilled technicians for precision machining, CNC operations, and industrial manufacturing.",
+    roles: ["CNC Operator - Turning", "Fitter Fabrication", "Welding Technician"],
+    eligibility: "10th / ITI Pass",
+  },
+  {
+    slug: "green-jobs",
+    name: "Green Jobs & Solar Energy",
+    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80",
+    short: "Solar PV Installation, Rooftop Maintenance, and Clean Energy.",
+    overview:
+      "The Green Jobs sector trains youth in renewable energy, solar panel installation, and sustainable environmental practices.",
+    roles: ["Solar Panel Installation Technician", "Solar PV Technician", "Waste Management"],
+    eligibility: "10th / ITI Pass",
+  },
+  {
+    slug: "logistics",
+    name: "Logistics & Supply Chain",
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+    short: "Warehouse Operations, Inventory, and Dispatch Management.",
+    overview:
+      "The Logistics sector equips candidates with barcode scanning, inventory management, and modern warehouse operations.",
+    roles: ["Warehouse Picker & Packer", "Inventory Clerk", "Courier Delivery Executive"],
+    eligibility: "8th / 10th Pass",
+  },
+  {
+    slug: "tourism-hospitality",
+    name: "Tourism & Hospitality",
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+    short: "Food & Beverage Service, Housekeeping, and Front Office.",
+    overview:
+      "The Tourism & Hospitality sector trains youth for guest service, restaurant operations, and hotel management roles.",
+    roles: ["Food & Beverage Service Steward", "Housekeeping Attendant", "Front Office Associate"],
+    eligibility: "10th Pass",
+  },
+  {
+    slug: "aerospace-aviation",
+    name: "Aerospace & Aviation",
+    image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
+    short: "Airport Ground Handling, Cabin Crew, and Aviation Support.",
+    overview:
+      "The Aerospace & Aviation sector prepares candidates for airport customer service, ground operations, and cargo handling.",
+    roles: ["Airline Customer Service Executive", "Airport Ground Staff", "Cargo Handler"],
+    eligibility: "12th Pass / Graduate",
+  },
+  {
+    slug: "power",
+    name: "Power & Electrical",
+    image: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80",
+    short: "Electrical Distribution, Lineman, and Substation Maintenance.",
+    overview:
+      "The Power sector trains technicians in electrical safety, power distribution, and industrial wiring systems.",
+    roles: ["Assistant Electrician", "Distribution Lineman", "Meter Reader"],
     eligibility: "8th / 10th Pass",
   },
 ];
@@ -356,6 +504,138 @@ export const courses: Course[] = [
       "Short-term hospitality training in guest service, table etiquette, restaurant operations, and hygiene.",
     image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
     trainingType: "non-residential",
+  },
+  {
+    id: 13,
+    title: "Assistant Beauty Therapist",
+    category: "Beauty & Wellness",
+    duration: "300 Hours (2.5 Months)",
+    eligibility: "10th Pass",
+    description:
+      "NSDC-aligned training in skincare, hair styling, makeup artistry, salon hygiene, and client consultation.",
+    image: "/assets/courses/beauty-wellness.jpg",
+    trainingType: "non-residential",
+  },
+  {
+    id: 14,
+    title: "Business Correspondent & Banking Facilitator",
+    category: "BFSI (Banking & Finance)",
+    duration: "300 Hours (2.5 Months)",
+    eligibility: "12th Pass",
+    description:
+      "Training in rural banking operations, digital financial inclusion, KYC compliance, and micro-credit services.",
+    image: "/assets/courses/bfsi-banking.jpg",
+    trainingType: "non-residential",
+  },
+  {
+    id: 15,
+    title: "Automotive Service Technician (Two & Three Wheeler)",
+    category: "Automotive",
+    duration: "480 Hours (4 Months)",
+    eligibility: "10th / ITI Pass",
+    description:
+      "Hands-on vehicle diagnostics, engine servicing, electrical troubleshooting, and workshop safety.",
+    image: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80",
+    trainingType: "residential",
+  },
+  {
+    id: 16,
+    title: "Customer Care Executive (Telecom)",
+    category: "Telecom",
+    duration: "240 Hours (2 Months)",
+    eligibility: "12th Pass",
+    description:
+      "Voice and non-voice customer support, CRM software handling, telecom troubleshooting, and communication skills.",
+    image: "/assets/courses/telecom-care.jpg",
+    trainingType: "non-residential",
+  },
+  {
+    id: 17,
+    title: "Organic Grower & Modern Agriculture",
+    category: "Agriculture",
+    duration: "300 Hours (2.5 Months)",
+    eligibility: "8th / 10th Pass",
+    description:
+      "Sustainable farming practices, soil health management, organic composting, and crop protection techniques.",
+    image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80",
+    trainingType: "non-residential",
+  },
+  {
+    id: 18,
+    title: "Unarmed Security Guard",
+    category: "Security",
+    duration: "240 Hours (2 Months)",
+    eligibility: "8th / 10th Pass",
+    description:
+      "Physical fitness, access control, visitor management, emergency response, and fire safety protocols.",
+    image: "/assets/courses/security-guard.jpg",
+    trainingType: "residential",
+  },
+  {
+    id: 19,
+    title: "Plumber (General)",
+    category: "Plumbing",
+    duration: "480 Hours (4 Months)",
+    eligibility: "8th / 10th Pass",
+    description:
+      "Residential and commercial pipe fitting, sanitary fixture installation, leak detection, and maintenance.",
+    image: "/assets/courses/plumbing-tech.jpg",
+    trainingType: "residential",
+  },
+  {
+    id: 20,
+    title: "Food Processing & Quality Technician",
+    category: "Food Processing",
+    duration: "360 Hours (3 Months)",
+    eligibility: "10th Pass",
+    description:
+      "Food safety standards (FSSAI), hygienic packaging, preservation, and quality control in food units.",
+    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+    trainingType: "non-residential",
+  },
+  {
+    id: 21,
+    title: "Handicrafts & Artisan Maker",
+    category: "Handicrafts & Carpet",
+    duration: "300 Hours (2.5 Months)",
+    eligibility: "8th / 10th Pass",
+    description:
+      "Traditional Indian handicrafts, embroidery, artisan product finishing, and direct market-linkage skills.",
+    image: "/assets/courses/handicrafts.jpg",
+    trainingType: "non-residential",
+  },
+  {
+    id: 22,
+    title: "Media & Digital Content Creator",
+    category: "Media & Entertainment",
+    duration: "300 Hours (2.5 Months)",
+    eligibility: "12th Pass",
+    description:
+      "Graphic design, video editing, social media content creation, and digital storytelling.",
+    image: "/assets/courses/media-entertainment.jpg",
+    trainingType: "non-residential",
+  },
+  {
+    id: 23,
+    title: "Fitness & Sports Trainer",
+    category: "Sports & Fitness",
+    duration: "360 Hours (3 Months)",
+    eligibility: "12th Pass",
+    description:
+      "Physical fitness coaching, yoga, sports nutrition basics, and youth wellness training.",
+    image: "/assets/courses/sports-fitness.jpg",
+    trainingType: "non-residential",
+  },
+  {
+    id: 24,
+    title: "Textile & Weaving Operator",
+    category: "Textile",
+    duration: "360 Hours (3 Months)",
+    eligibility: "8th / 10th Pass",
+    description:
+      "Modern textile loom operation, fabric quality checking, and garment production workflows.",
+    image: "/assets/courses/textile-weaving.jpg",
+    trainingType: "residential",
   },
 ];
 

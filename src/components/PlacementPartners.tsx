@@ -97,13 +97,13 @@ export default function PlacementPartners() {
           {[...row1, ...row1].map((partner, idx) => (
             <div
               key={`r1-${idx}`}
-              className="flex h-28 w-44 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-white p-4 shadow-md transition hover:-translate-y-1 hover:shadow-lg"
+              className="flex h-20 w-36 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-3.5 shadow-[0_6px_20px_rgba(15,23,42,0.12)] transition hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(15,23,42,0.18)]"
               title={partner.name}
             >
               <img
                 src={partner.src}
                 alt={partner.name}
-                className="h-full w-full object-contain"
+                className="max-h-12 max-w-[110px] object-contain"
                 loading="lazy"
               />
             </div>
@@ -114,13 +114,13 @@ export default function PlacementPartners() {
           {[...row2, ...row2].map((partner, idx) => (
             <div
               key={`r2-${idx}`}
-              className="flex h-28 w-44 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-white p-4 shadow-md transition hover:-translate-y-1 hover:shadow-lg"
+              className="flex h-20 w-36 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-3.5 shadow-[0_6px_20px_rgba(15,23,42,0.12)] transition hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(15,23,42,0.18)]"
               title={partner.name}
             >
               <img
                 src={partner.src}
                 alt={partner.name}
-                className="h-full w-full object-contain"
+                className="max-h-12 max-w-[110px] object-contain"
                 loading="lazy"
               />
             </div>

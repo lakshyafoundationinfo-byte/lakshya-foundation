@@ -15,7 +15,7 @@ export default function HeroSlider() {
   }, []);
 
   return (
-    <section className="relative h-[420px] w-full overflow-hidden sm:h-[480px]">
+    <section className="relative h-[500px] w-full overflow-hidden sm:h-[580px]">
       <div
         className="flex h-full transition-transform duration-700 ease-out"
         style={{ transform: `translateX(-${current * 100}%)` }}

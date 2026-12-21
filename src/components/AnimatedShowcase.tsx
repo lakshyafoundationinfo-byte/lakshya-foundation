@@ -16,10 +16,10 @@ const showcaseSlides = [
     ctaHref: "/about",
   },
   {
-    badge: "GSDM Programs",
+    badge: "NSDC Programs",
     title: "Residential & Non-Residential Courses",
     description:
-      "Structured Short-Term (240–360 Hours) and Long-Term (480–600 Hours) job roles aligned with GSDM & NSDC.",
+      "Structured Short-Term (240–360 Hours) and Long-Term (480–600 Hours) job roles aligned with NSDC Sector Skill Councils.",
     stat: "12+",
     statLabel: "Job-Ready Courses",
     image:

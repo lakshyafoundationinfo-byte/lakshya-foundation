@@ -15,7 +15,7 @@ export default function CoursesClient({ courses }: { courses: Course[] }) {
       : courses.filter((course) => course.trainingType === filter);
 
   const tabs: { id: FilterType; label: string; sub: string }[] = [
-    { id: "all", label: "All Courses", sub: "GSDM Programs" },
+    { id: "all", label: "All Courses", sub: "NSDC Programs" },
     { id: "residential", label: "Residential", sub: "Long Term Job Roles" },
     { id: "non-residential", label: "Non-Residential", sub: "Short Term Job Roles" },
   ];

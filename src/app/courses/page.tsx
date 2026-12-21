@@ -12,7 +12,7 @@ export default function CoursesPage() {
     <>
       <PageHeader
         title="Our Courses"
-        subtitle="Industry-relevant GSDM skill development programs — Residential (Long Term) & Non-Residential (Short Term)."
+        subtitle="Industry-relevant NSDC skill development programs — Residential (Long Term) & Non-Residential (Short Term)."
       />
       <CoursesClient courses={courses} />
     </>
