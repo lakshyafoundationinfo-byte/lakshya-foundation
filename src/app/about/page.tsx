@@ -18,8 +18,8 @@ export default function AboutPage() {
       />
 
       <section className="py-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
             <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
               Who We Are
             </span>
@@ -60,9 +60,9 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-navy-800">
-              <div className="h-80 w-full overflow-hidden bg-slate-100 dark:bg-navy-900">
+              <div className="aspect-[4/5] w-full overflow-hidden bg-slate-100 dark:bg-navy-900">
                 <img
                   src="/assets/team/yogita-koladiya.jpg"
                   alt="Mrs. Yogita Koladiya - Managing Trustee"
@@ -78,6 +78,27 @@ export default function AboutPage() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   With 15+ years of leadership in Central &amp; State skill missions, she has spearheaded STAR (PMKVY) training for 1,500+ candidates, women empowerment, self-defense, and 34-district grassroots execution across Gujarat.
+                </p>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-navy-800">
+              <div className="aspect-[4/5] w-full overflow-hidden bg-slate-100 dark:bg-navy-900">
+                <img
+                  src="/assets/team/bharat-koladiya.jpg"
+                  alt="Mr. Bharat Koladiya - Founder"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <div className="p-6">
+                <span className="inline-block rounded-full bg-orange-100 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
+                  Founder
+                </span>
+                <h3 className="mt-2 font-heading text-xl font-bold text-navy-800 dark:text-white">
+                  Mr. Bharat Koladiya
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  Visionary founder of Lakshya Foundation, dedicated to empowering underserved youth and women across Gujarat by bridging the skill gap through industry-aligned vocational training, strong corporate partnerships, and sustainable livelihood opportunities.
                 </p>
               </div>
             </div>
