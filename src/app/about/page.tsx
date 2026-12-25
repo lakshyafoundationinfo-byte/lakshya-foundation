@@ -37,7 +37,7 @@ export default function AboutPage() {
                 21,000+ Students Trained &amp; Growing Rapidly
               </p>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                Established in 2017, Lakshya Foundation is a Registered Charitable Trust (Reg. No. 823) with <strong>12AA, 80G &amp; CSR-1 Approval</strong>. Till date, we have trained over <strong>21,000+ youth &amp; women</strong> and placed <strong>14,600+ candidates (73%+ placement rate)</strong> across 8 Sector Skill Councils in 11+ Gujarat districts and 6 states, backed by a 410+ member workforce.
+                Established in 2017, Lakshya Foundation is a Registered Charitable Trust (Reg. No. 823) with <strong>12AA, 80G &amp; CSR-1 Approval</strong>. Till date, we have trained over <strong>21,000+ youth &amp; women</strong> and placed <strong>14,600+ candidates (78%+ placement rate)</strong> across 8 Sector Skill Councils in 11+ Gujarat districts and 6 states, backed by a 410+ member workforce.
               </p>
               <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-navy-800 dark:text-slate-200">
                 <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1 shadow-xs dark:bg-navy-800" title="GJ/2014/0082100">
