@@ -32,6 +32,22 @@ const coreTeamMembers = [
 
 export default function CoreTeamSlider() {
   const [index, setIndex] = useState(0);
+  const [stepPercent, setStepPercent] = useState(25);
+
+  useEffect(() => {
+    const updateStep = () => {
+      if (window.innerWidth < 640) {
+        setStepPercent(100);
+      } else if (window.innerWidth < 1024) {
+        setStepPercent(50);
+      } else {
+        setStepPercent(25);
+      }
+    };
+    updateStep();
+    window.addEventListener("resize", updateStep);
+    return () => window.removeEventListener("resize", updateStep);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -46,7 +62,7 @@ export default function CoreTeamSlider() {
     <div className="mx-auto mt-10 max-w-6xl overflow-hidden">
       <div
         className="flex transition-transform duration-700 ease-in-out"
-        style={{ transform: `translateX(-${index * 25}%)` }}
+        style={{ transform: `translateX(-${index * stepPercent}%)` }}
       >
         {slides.map((member, idx) => (
           <div
