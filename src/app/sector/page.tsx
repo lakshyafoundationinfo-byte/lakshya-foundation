@@ -54,12 +54,18 @@ function SectorContent() {
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <Link
-                    href="/contact"
+                  <a
+                    href={
+                      selected.slug === "retail"
+                        ? "https://rasci.in/"
+                        : "https://nsdcindia.org/"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="rounded-md bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600"
                   >
-                    Contact Us
-                  </Link>
+                    {selected.slug === "retail" ? "Visit RASCI Portal" : "Visit NSDC Portal"}
+                  </a>
                   <Link
                     href="/sector"
                     className="rounded-md border border-navy-800 px-6 py-2.5 text-sm font-semibold text-navy-800 transition hover:bg-navy-800 hover:text-white dark:border-slate-400 dark:text-slate-200 dark:hover:bg-white dark:hover:text-navy-900"

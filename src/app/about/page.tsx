@@ -118,7 +118,7 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 {
                   name: "Mrs. Geetaba Chauhan",
@@ -131,6 +131,11 @@ export default function AboutPage() {
                   image: "/assets/team/principal-advisor.jpg",
                 },
                 {
+                  name: "Ms. Pruthvi Patel (Lawyer)",
+                  role: "Advisor of International Affairs",
+                  image: "/assets/team/pruthvi-patel.jpg",
+                },
+                {
                   name: "Mr. Jayesh Patel",
                   role: "President",
                   image: "/assets/team/jayesh-patel.jpg",
@@ -139,6 +144,11 @@ export default function AboutPage() {
                   name: "Mr. Kishan Panchal",
                   role: "Secretary",
                   image: "/assets/team/kishan-panchar.jpg",
+                },
+                {
+                  name: "Mr. Chetan Yadav",
+                  role: "Chief Operating Officer",
+                  image: "/assets/team/chetan-yadav.jpg",
                 },
               ].map((member) => (
                 <article
