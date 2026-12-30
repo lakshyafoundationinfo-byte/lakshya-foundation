@@ -27,7 +27,7 @@ function SectorContent() {
               <img
                 src={sector.image}
                 alt={sector.name}
-                className="h-72 w-full object-cover"
+                className="aspect-video max-h-[420px] w-full object-cover object-top"
               />
               <div className="p-8">
                 <span className="inline-block rounded-full bg-orange-100 px-3 py-0.5 text-xs font-semibold text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
@@ -55,16 +55,12 @@ function SectorContent() {
 
                 <div className="mt-7 flex flex-wrap gap-3">
                   <a
-                    href={
-                      selected.slug === "retail"
-                        ? "https://rasci.in/"
-                        : "https://nsdcindia.org/"
-                    }
+                    href="https://rasci.in/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="rounded-md bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600"
                   >
-                    {selected.slug === "retail" ? "Visit RASCI Portal" : "Visit NSDC Portal"}
+                    Contact Us
                   </a>
                   <Link
                     href="/sector"

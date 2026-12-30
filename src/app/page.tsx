@@ -163,52 +163,6 @@ export default function HomePage() {
       </section>
       </ScrollReveal>
 
-      {/* Why Choose Us / About Preview */}
-      <ScrollReveal delay={100}>
-        <section className="bg-slate-50 py-16 dark:bg-navy-800/50">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-block rounded-full bg-orange-100 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600 dark:bg-orange-500/20 dark:text-orange-300">
-              About Lakshya Foundation
-            </span>
-            <h2 className="mt-3 font-heading text-3xl font-bold text-navy-800 dark:text-white">
-              Committed to Quality Training
-            </h2>
-            <p className="mt-2 text-slate-600 dark:text-slate-300">
-              Delivering practical skill development, career guidance, and accessible training programs for youth empowerment.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-navy-800">
-              <h3 className="font-heading text-lg font-bold text-navy-800 dark:text-white">
-                Practical Curriculum
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                Hands-on training methodology tailored to current industry requirements and job roles.
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-navy-800">
-              <h3 className="font-heading text-lg font-bold text-navy-800 dark:text-white">
-                Experienced Faculty
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                Dedicated trainers and mentors supporting students throughout their learning journey.
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-navy-800">
-              <h3 className="font-heading text-lg font-bold text-navy-800 dark:text-white">
-                Accessible Centers
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                Well-equipped training centers across multiple districts and talukas.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      </ScrollReveal>
-
       <ScrollReveal>
         <PlacementPartners />
       </ScrollReveal>
