@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, Moon, Sun, X } from "lucide-react";
 import { useApp, Language } from "@/context/AppContext";
 import { siteSettings } from "@/data/siteData";
 
@@ -11,6 +11,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const { theme, toggleTheme, language, setLanguage, t } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   const navItems = [
     { href: "/", label: t.nav.home },
