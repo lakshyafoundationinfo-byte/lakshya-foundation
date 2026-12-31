@@ -28,7 +28,6 @@ export default function Footer() {
             <li><Link href="/about" className="hover:text-orange-400">{t.nav.about}</Link></li>
             <li><Link href="/courses" className="hover:text-orange-400">{t.nav.courses}</Link></li>
             <li><Link href="/centers" className="hover:text-orange-400">{t.nav.centers}</Link></li>
-            <li><Link href="/recognition" className="hover:text-orange-400">Government Recognition</Link></li>
           </ul>
         </div>
 
@@ -38,8 +37,6 @@ export default function Footer() {
           </h4>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/sector" className="hover:text-orange-400">All Skill Sectors</Link></li>
-            <li><Link href="/gallery" className="hover:text-orange-400">Photo Gallery</Link></li>
-            <li><Link href="/news" className="hover:text-orange-400">News &amp; Updates</Link></li>
             <li><Link href="/contact" className="hover:text-orange-400">{t.nav.contact}</Link></li>
           </ul>
         </div>

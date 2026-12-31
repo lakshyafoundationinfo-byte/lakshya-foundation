@@ -40,6 +40,8 @@ export default function SkillBannerSlider() {
               <img
                 src={src}
                 alt={`Skill Development Banner ${i + 1}`}
+                loading="eager"
+                decoding="sync"
                 className="h-full w-full object-fill"
               />
             </div>
