@@ -199,9 +199,6 @@ export default function Navbar() {
                         <Link href="/about/culture" onClick={() => setMobileOpen(false)} className="rounded-md px-2.5 py-2 text-xs font-medium text-slate-600 hover:text-orange-600 dark:text-slate-300">
                           Culture At Lakshya
                         </Link>
-                        <Link href="/gallery" onClick={() => setMobileOpen(false)} className="rounded-md px-2.5 py-2 text-xs font-medium text-slate-600 hover:text-orange-600 dark:text-slate-300">
-                          Photo Gallery
-                        </Link>
                         <Link href="/news" onClick={() => setMobileOpen(false)} className="rounded-md px-2.5 py-2 text-xs font-medium text-slate-600 hover:text-orange-600 dark:text-slate-300">
                           News &amp; Blogs
                         </Link>
